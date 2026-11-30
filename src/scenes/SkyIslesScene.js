@@ -103,10 +103,6 @@ export class SkyIslesScene extends Phaser.Scene {
     this.player.body.setBounce(0);
     this.player.body.setCollideWorldBounds(true);
 
-    this.add.circle(520, 449, 7, 0x29324f).setDepth(8);
-    this.playerFace = this.add.graphics().setDepth(9);
-    this.playerFace.lineStyle(3, 0x29324f, 1);
-    this.playerFace.lineBetween(0, 0, 0, 0);
     this.player.setDepth(7);
   }
 
@@ -157,7 +153,7 @@ export class SkyIslesScene extends Phaser.Scene {
     }
 
     const jumpJustPressed = jumpDown && !this.touchJumpWasDown;
-    if (jumpJustPressed && this.player.body.blocked.down) {
+    if (jumpJustPressed && this.player.body.onFloor()) {
       this.player.body.setVelocityY(-650);
     }
     this.touchJumpWasDown = Boolean(jumpDown);
